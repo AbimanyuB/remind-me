@@ -46,7 +46,7 @@ self.addEventListener("push", (event) => {
             { action: "done", title: "Selesai" },
             data.final
               ? { action: "extend", title: "+30 menit" }
-              : { action: "waiting", title: "Masih nunggu" },
+              : { action: "waiting", title: "Belum selesai" },
           ],
         },
       );

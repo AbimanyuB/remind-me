@@ -1,9 +1,9 @@
 # Remind Me
 
-Pengingat untuk kerjaan yang lagi nunggu. Catat apa yang ditunggu, kapan harus dicek, dan batas maksimalnya. Contoh: "Input ke DB, nunggu DevOps", cek di menit ke-5 dan ke-30, batas 2 jam.
+Timebox dan pengingat untuk kerjaan yang sedang dikerjakan atau ditunggu. Catat kerjaannya, kapan harus dicek, dan batas maksimalnya. Contoh: "Input ke DB, nunggu DevOps", cek di menit ke-5 dan ke-30, batas 2 jam.
 
 - Alarm diulang tiap 15 menit sampai dijawab, lalu berhenti setelah 2 jam. Tugasnya tetap ada di daftar.
-- Jawab langsung dari notifikasi: **Selesai**, **Masih nunggu**, atau **+30 menit**.
+- Jawab langsung dari notifikasi: **Selesai**, **Belum selesai**, atau **+30 menit**.
 - Saat batas waktu habis, alarm hanya bisa diselesaikan atau ditambah waktunya.
 
 ## Menjalankan di laptop

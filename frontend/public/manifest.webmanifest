@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Remind Me",
   "short_name": "Remind Me",
-  "description": "Pengingat untuk kerjaan yang lagi nunggu.",
+  "description": "Timebox dan pengingat untuk kerjaan yang sedang berjalan.",
   "lang": "id",
   "start_url": "/",
   "display": "standalone",

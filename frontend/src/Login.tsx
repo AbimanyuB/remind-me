@@ -71,8 +71,8 @@ export function Login() {
   return (
     <main className="login">
       <Brand />
-      <h1>Kerjaan yang lagi nunggu, nggak kelupaan lagi.</h1>
-      <p>Catat apa yang ditunggu dan kapan harus dicek. Alarmnya bunyi sampai kamu jawab.</p>
+      <h1>Kerjaan tetap jalan, walau sempat ke-distract.</h1>
+      <p>Catat yang lagi dikerjakan atau ditunggu, lalu atur waktu cek dan batas maksimalnya.</p>
       <div className="google" ref={button} />
       <ErrorText error={error ?? setup.error} />
       <small>Hanya akun Google yang terdaftar yang bisa masuk.</small>

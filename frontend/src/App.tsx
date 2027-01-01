@@ -196,11 +196,11 @@ function Home() {
           </p>
         )}
         <section aria-labelledby="open-tasks">
-          <h1 id="open-tasks">Lagi ditunggu</h1>
+          <h1 id="open-tasks">Sedang berjalan</h1>
           <ErrorText error={query.error} />
           {query.isPending && <p role="status">Memuat…</p>}
           {query.data && tasks.length === 0 && (
-            <p className="empty">Belum ada. Catat kerjaan yang lagi nunggu, lalu tinggal saja.</p>
+            <p className="empty">Belum ada. Catat yang lagi kamu kerjakan atau tunggu, nanti diingatkan.</p>
           )}
           <ul className="tasks">
             {tasks.map((task) => (
@@ -276,7 +276,7 @@ function TaskCard({ task, now }: { task: Task; now: number }) {
             disabled={answer.isPending}
             onClick={() => answer.mutate({ action: "waiting" })}
           >
-            Masih nunggu
+            Belum selesai
           </button>
         )}
         {isRinging &&
@@ -397,14 +397,14 @@ function NewTask({ now }: { now: number }) {
     >
       <h1 id="new-task">Tambah tugas</h1>
       <label className="field">
-        Lagi nunggu apa?
+        Lagi ngerjain atau nunggu apa?
         <input
           id="task-title"
           required
           pattern=".*\S.*"
           maxLength={120}
           autoComplete="off"
-          placeholder="Input ke DB, nunggu DevOps"
+          placeholder="Misalnya: review PR, nunggu DevOps"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
         />

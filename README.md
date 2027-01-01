@@ -2,7 +2,7 @@
 
 Pengingat untuk kerjaan yang lagi nunggu. Catat apa yang ditunggu, kapan harus dicek, dan batas maksimalnya. Contoh: "Input ke DB, nunggu DevOps", cek di menit ke-5 dan ke-30, batas 2 jam.
 
-- Alarm diulang tiap menit sampai dijawab. Setelah 10 kali jadi tiap 10 menit, lalu berhenti setelah sekitar 2 jam. Tugasnya tetap ada di daftar.
+- Alarm diulang tiap 15 menit sampai dijawab, lalu berhenti setelah 2 jam. Tugasnya tetap ada di daftar.
 - Jawab langsung dari notifikasi: **Selesai**, **Masih nunggu**, atau **+30 menit**.
 - Saat batas waktu habis, alarm hanya bisa diselesaikan atau ditambah waktunya.
 

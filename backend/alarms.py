@@ -22,11 +22,9 @@ from db import Checkpoint, Device, Task
 
 log = logging.getLogger(__name__)
 
-# An unanswered alarm repeats every minute, then every 10 minutes, for about 2 hours in total.
-FAST_PUSHES = 10
-MAX_PUSHES = 21
-FAST_GAP = 60
-SLOW_GAP = 600
+# An unanswered alarm repeats every 15 minutes for 2 hours.
+REPEAT_GAP = 15 * 60
+MAX_PUSHES = 9
 
 PUSH_HOSTS = (
     "fcm.googleapis.com",
@@ -100,7 +98,7 @@ def send(db: Session, devices: list[Device], message: dict, topic: str) -> int:
                 json.dumps(message),
                 vapid_private_key=config.VAPID_PRIVATE_KEY,
                 vapid_claims={"sub": config.PUBLIC_URL or "https://example.com"},
-                ttl=SLOW_GAP,
+                ttl=REPEAT_GAP,
                 # High urgency wakes a sleeping phone. The topic keeps one pending per task.
                 headers={"Urgency": "high", "Topic": topic},
                 timeout=10,
@@ -136,7 +134,7 @@ def ring_due_tasks(db: Session) -> None:
             continue
         checkpoint.pushes += 1
         if checkpoint.pushes < MAX_PUSHES:
-            repeat = at + (FAST_GAP if checkpoint.pushes < FAST_PUSHES else SLOW_GAP)
+            repeat = at + REPEAT_GAP
             if upcoming is None or repeat < upcoming:
                 # Before the commit: if this fails nothing is saved and QStash tries again.
                 schedule_wake(repeat)

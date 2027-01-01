@@ -57,14 +57,14 @@ def test_rings_at_each_checkpoint_then_at_the_limit(phone):
     assert (last["minutes"], last["final"]) == (120, True)
 
 
-def test_repeats_every_minute_until_answered(phone):
+def test_repeats_every_15_minutes_until_answered(phone):
     task = create(phone)
     assert len(phone.wait(5)) == 1
-    assert phone.wakes[-1] == phone.time + 60
-    assert phone.wait(0.5) == []
-    assert len(phone.wait(0.5)) == 1
+    assert phone.wakes[-1] == phone.time + 900
+    assert phone.wait(14) == []
+    assert len(phone.wait(1)) == 1
     act(phone, task, "waiting")
-    assert phone.wait(1) == []
+    assert phone.wait(9) == []
 
 
 def test_repeated_wake_does_not_notify_twice(phone):
@@ -73,7 +73,7 @@ def test_repeated_wake_does_not_notify_twice(phone):
     assert phone.wait(0) == []
 
 
-def test_unanswered_alarm_slows_down_then_stops_but_stays_listed(phone):
+def test_unanswered_alarm_stops_after_2_hours_but_stays_listed(phone):
     create(phone, checks=[], limit=5)
     phone.wait(5)
     for _ in range(200):
@@ -143,7 +143,7 @@ def test_gone_device_is_forgotten_and_others_still_ring(phone, monkeypatch):
     monkeypatch.setattr(alarms, "webpush", webpush)
     create(phone)
     phone.wait(5)
-    phone.wait(1)
+    phone.wait(15)
     assert sorted(calls) == sorted([PHONE, laptop, laptop])
 
 

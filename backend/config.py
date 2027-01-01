@@ -19,7 +19,7 @@ def _database_url() -> str:
     if not url:
         if ON_VERCEL:
             raise RuntimeError("DATABASE_URL is required on Vercel: its disk is not persistent")
-        return "sqlite:///cek-lagi.db"
+        return "sqlite:///remind-me.db"
     # Providers hand out postgres:// or postgresql://; SQLAlchemy needs the driver name.
     for prefix in ("postgres://", "postgresql://"):
         if url.startswith(prefix):

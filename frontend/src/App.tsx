@@ -50,7 +50,7 @@ export function Brand() {
   return (
     <span className="brand">
       <img src="/favicon.svg" alt="" width={32} height={32} />
-      Cek Lagi
+      Remind Me
     </span>
   );
 }
@@ -143,7 +143,7 @@ function useTasks() {
 
   const ringing = tasks.filter((task) => ringingSince(task, now));
   useEffect(() => {
-    document.title = ringing[0] ? `🔔 ${ringing[0].title}` : "Cek Lagi";
+    document.title = ringing[0] ? `🔔 ${ringing[0].title}` : "Remind Me";
   }, [ringing[0]?.title]);
 
   const waiting = tasks

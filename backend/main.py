@@ -1,4 +1,4 @@
-"""Cek Lagi API. Every route except sign-in and the wake-up requires an allowlisted session."""
+"""Remind Me API. Every route except sign-in and the wake-up requires an allowlisted session."""
 
 import asyncio
 import hmac
@@ -105,7 +105,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="Cek Lagi API",
+    title="Remind Me API",
     lifespan=lifespan,
     docs_url="/api/docs",
     # Without the schema the docs page is off too; it is only needed locally.

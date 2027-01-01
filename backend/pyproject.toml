@@ -1,7 +1,7 @@
 [project]
-name = "cek-lagi-api"
+name = "remind-me-api"
 version = "1.0.0"
-description = "API for Cek Lagi, reminders for work that is waiting on someone else"
+description = "API for Remind Me, reminders for work that is waiting on someone else"
 requires-python = ">=3.12"
 dependencies = [
     "cryptography>=51.0.1",

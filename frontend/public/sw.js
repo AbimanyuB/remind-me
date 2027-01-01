@@ -32,7 +32,7 @@ self.addEventListener("push", (event) => {
     ? self.registration.showNotification("Notifikasi aktif", {
         ...look,
         tag: "test",
-        body: "Alarm Cek Lagi akan muncul seperti ini.",
+        body: "Alarm Remind Me akan muncul seperti ini.",
       })
     : self.registration.showNotification(
         data.final ? `Waktu habis: ${data.title}` : `Cek lagi: ${data.title}`,

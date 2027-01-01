@@ -11,7 +11,7 @@ from pydantic import BaseModel
 
 import config
 
-COOKIE = "ceklagi_session"
+COOKIE = "remindme_session"
 MAX_AGE = 30 * 24 * 60 * 60
 serializer = URLSafeTimedSerializer(config.SESSION_SECRET, salt="session")
 router = APIRouter(prefix="/api")

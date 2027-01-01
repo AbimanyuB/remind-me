@@ -1,4 +1,4 @@
-# Cek Lagi
+# Remind Me
 
 Pengingat untuk kerjaan yang lagi nunggu. Catat apa yang ditunggu, kapan harus dicek, dan batas maksimalnya. Contoh: "Input ke DB, nunggu DevOps", cek di menit ke-5 dan ke-30, batas 2 jam.
 
@@ -30,8 +30,8 @@ Test: `cd backend && uv run pytest && uv run ruff check .` dan `cd frontend && n
 
 1. Buka webnya di Chrome, lalu menu **⋮ > Tambahkan ke layar utama > Instal**.
 2. Buka aplikasinya, ketuk **Nyalakan notifikasi**, lalu **Kirim tes**.
-3. Di pengaturan HP, buka notifikasi Cek Lagi. Pilih suara yang keras dan izinkan tampil di layar kunci.
-4. Kalau notifikasi sering telat, set baterai untuk Chrome dan Cek Lagi ke **Tidak dibatasi**.
+3. Di pengaturan HP, buka notifikasi Remind Me. Pilih suara yang keras dan izinkan tampil di layar kunci.
+4. Kalau notifikasi sering telat, set baterai untuk Chrome dan Remind Me ke **Tidak dibatasi**.
 
 Notifikasi web mengikuti mode senyap dan Jangan Ganggu, jadi tidak sekuat alarm bawaan HP.
 
